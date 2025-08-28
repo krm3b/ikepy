@@ -1,0 +1,88 @@
+@use '_mixin' as m;
+
+.page-about-wrapper {
+    max-width: 1000px;
+    width: 100%;
+    padding-inline: 10%;
+    margin: 0 auto;
+}
+
+// ****************
+// about
+// ****************
+.page-about {
+    padding-top: calc(m.$header-height + m.$section-padding);
+    padding-bottom: m.$section-padding;
+
+    @include m.sp {
+        padding-top: calc(m.$header-height + m.$sp-section-padding);
+        padding-bottom: m.$sp-section-padding;
+        font-size: 0.9rem;
+    }
+
+    &__flex {
+        display: flex;
+        margin-bottom: 100px;
+
+        @include m.sp {
+            flex-direction: column;
+        }
+
+        .img-wrapper {
+            width: 50%;
+
+            @include m.sp {
+                margin: 0 auto;
+                margin-bottom: 30px;
+            }
+            img {
+                width: 100%;
+                object-fit: cover;
+            }
+        }
+
+        &--text {
+            width: 60%;
+            margin-left: 4%;
+            line-height: 160%;
+
+            @include m.sp {
+                width: 100%;
+                margin-left: 0;
+                line-height: 130%;
+            }
+        }
+    }
+
+    h3 {
+        margin-bottom: 30px;
+    }
+    &__info {
+        display: flex;
+        flex-wrap: wrap;
+        line-height: 160%;
+
+        @include m.sp {
+            line-height: 130%;
+        }
+
+        dt {
+            width: 20%;
+            margin-bottom: 30px;
+        }
+        
+        dd { 
+            width: 80%;
+            margin-bottom: 30px;
+            span {
+                display: inline-block;
+                font-weight: bold;
+                margin-top: 10px;
+            }
+            ul li {
+                list-style: disc;
+                margin-left: 20px;
+            }
+        }
+    }
+}

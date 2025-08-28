@@ -1,0 +1,28 @@
+@use '_mixin' as m;
+
+.read-text {
+    height: 50vh;
+    background-color: #FFFFFF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2%;
+
+    h1 {
+        font-size: clamp(1.5rem, 2.5vw, 4rem);
+        white-space: nowrap;
+        text-align: center;
+        line-height: 250%;
+        @include m.sp {
+            font-size: clamp(0.8rem, 4vw, 1.8rem);
+        }
+
+        .sp-br {
+            display: none; // PCでは消す
+            @include m.sp {
+                display: inline; // SPで改行
+            }
+        }
+
+    }
+}

@@ -1,0 +1,43 @@
+@use '_mixin' as m;
+
+.page-contact-wrapper {
+    max-width: 1200px;
+    width: 100%;
+    padding-inline: 5%;
+    margin: 0 auto;
+}
+
+// ****************
+// Contact
+// ****************
+.page-contact {
+    padding-top: calc(m.$header-height + m.$section-padding);
+    padding-bottom: m.$section-padding;
+
+    @include m.sp {
+        padding-top: calc(m.$header-height + m.$sp-section-padding);
+        padding-bottom: m.$sp-section-padding;
+    }
+
+    &__form {
+        .input {
+            dt {
+                margin-bottom: 10px;
+            }
+            dd {
+                border: 1px solid m.$line-color;
+                border-radius: 3px;
+                background-color: #fff;
+                padding: 5px 10px;
+                margin-bottom: 50px;
+                textarea {
+                    width: 100%;
+                    height: 300px;
+                }
+            }
+        }
+        .blue-btn {
+            padding: 8px 10%;
+        }
+    }
+}

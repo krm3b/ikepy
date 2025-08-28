@@ -1,0 +1,32 @@
+@use '_mixin' as m;
+
+.about {
+    padding-block: m.$section-padding;
+    @include m.sp {
+        padding-block: m.$section-padding;
+    }
+
+    &__grid {
+        margin-bottom: 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px 50px;
+
+        @include m.sp {
+            gap: 20px;
+        }
+
+        img {
+            width: 100%;         // セルに合わせて幅を調整
+            max-width: 500px;    // 最大幅を制限
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border: m.$main-color 2px solid;
+        }
+    }
+
+    .btn-wrap {
+        margin-top: 30px;
+    }
+
+}

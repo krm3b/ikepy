@@ -1,0 +1,308 @@
+@use '_mixin' as m;
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: m.$base-color;
+    font-size: 100%;
+    font-family: "Noto Serif JP", serif;
+    color: #333333;
+}
+
+a {
+    text-decoration: none;
+    color: #333333;
+}
+
+li {
+    list-style: none;
+}
+
+img {
+    width: 100%;
+    vertical-align: bottom;
+}
+
+
+.container {
+    max-width: 1000px;
+    width: 100%;
+    padding-inline: 2%;
+    margin: 0 auto;
+}
+
+.center-inner {
+    max-width: 1000px;
+    width: 100%;
+    padding-inline: 2%;
+    text-align: center;
+    margin: 0 auto;
+}
+
+.section-title {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+    font-weight: normal;
+    margin-bottom: 70px;
+}
+
+.sub-title {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: normal;
+    background-color: m.$accent-color;
+    border-radius: 20px;
+    color: #fff;
+    display: inline-block;
+    width: auto;
+    padding: 2px 20px;
+}
+
+.explanation {
+    padding-inline: 5%;
+    margin-bottom: 100px;
+
+    @include m.sp {
+        margin-bottom: 50px;
+    }
+}
+
+.date {
+    margin-top: 5px;
+    text-align: right;
+    font-size: 0.8rem;
+}
+
+.highlight {
+    color: m.$main-color;
+    font-weight: bold;
+    position: relative;
+
+    &::before {
+        content: "";
+        position: absolute;
+        bottom: -15px;
+        left: 0;
+        width: 100%;
+        height: 10px;
+        background-color: m.$gray-color;
+    }
+
+}
+
+.no1 {
+    content: "";
+    position: absolute;
+    display: flex; 
+    justify-content: center;
+    align-items: center; 
+    gap: 8px;
+    padding: 3px 10px;
+    background-color: m.$contact-color;
+    border: m.$contact-color 3px solid;
+    color: #fff;
+    border-radius: 30px;
+    font-size: 0.8rem;
+
+    .icon {
+        width: 20px;
+        height: 20px;
+
+        img {
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }    
+    }
+}
+
+
+//****************
+// フェードイン
+//****************
+.js-fade {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .6s ease, transform .6s ease;
+
+    &.is-show {
+        opacity: 1;
+        transform: translateY(0);
+        visibility: visible;
+    }
+}
+
+//****************
+// ボタン
+//****************
+//ボタンラッパー
+.btn-wrap {
+    text-align: center;
+    cursor: pointer;
+}
+
+//お問い合わせボタン（赤色）
+.red-btn {
+    display: inline-flex; 
+    justify-content: center;
+    align-items: center; 
+    gap: 8px;
+    padding: 10px 20px;
+    background-color: m.$contact-color;
+    border: m.$contact-color 3px solid;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    color: #fff;
+    font-size: clamp(0.8rem, 1.5vw, 1.1rem);
+    border-radius: 10px;
+    transition: .3s ease;
+
+    .icon {
+        width: 27px;
+        height: 27px;
+        position: relative; // アイコンを重ねる
+
+        img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transition: opacity .5s ease;
+        }
+        .red {
+            opacity: 0;
+
+        }
+        .white {
+            opacity: 1;
+        }
+    }
+
+    &:hover {
+        background-color: #fff;
+        color: m.$contact-color;
+        .icon {
+            .red {
+                opacity: 1;
+            }
+            .white {
+                opacity: 0;
+            }
+        }
+    }
+}
+
+//ページ遷移ボタン（青色）
+.blue-btn {
+    display: inline-block;
+    padding: 8px 10% 8px 5%;
+    font-size: 1.2rem;
+    background-color: m.$main-color;
+    border: m.$main-color 3px solid;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    color: #fff;
+    border-radius: 10px;
+    transition: .3s ease;
+    position: relative;
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: 15%;
+        // 45度左に回転
+        transform: translateY(-50%) rotate(45deg);
+        border-top: #fff 2px solid;
+        border-right: #fff 2px solid;
+        width: 15px;
+        height: 15px;
+        transition: right .3s ease;
+    }
+
+    &:hover {
+        background-color: #fff;
+        color: m.$main-color;
+        &::after {
+            right: 10%;
+            border-top: m.$main-color 2px solid;
+            border-right: m.$main-color 2px solid;
+        }
+    }
+}
+
+//フッターお問い合わせボタン（白色）
+.white-btn {
+    display: inline-block;
+    padding: 8px 10%;
+    font-size: 2rem;
+    font-weight: bold;
+    background-color: #fff;
+    color: m.$main-color;
+    border: m.$main-color 3px solid;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 20px;
+    transition: .3s ease;
+
+    @include m.sp {
+        font-size: clamp(1.1rem, 4vw, 1.3rem);
+    }
+
+    &:hover {
+        background-color: m.$contact-color;
+        color: #fff;
+    }
+}
+
+//戻るボタン
+.back-btn {
+    margin-top: 100px;
+    display: inline-block;
+    padding: 5px 60px 5px 70px;
+    font-size: 1.2rem;
+    background-color: #fff;
+    border: m.$main-color 3px solid;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    color: m.$main-color;
+    border-radius: 10px;
+    transition: .3s ease;
+
+    &:hover {
+        background-color: m.$main-color;
+        color: #fff;
+    }
+
+    span {
+        height: 100%;
+        width: 100%;
+        display: inline-block;
+        position: relative;
+
+        &::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: -20px;
+            // 45度左に回転
+            transform: translateY(-50%) rotate(225deg);
+            border-top: m.$main-color 2px solid;
+            border-right: m.$main-color 2px solid;
+            width: 15px;
+            height: 15px;
+            transition: left .3s ease;
+        }
+    }
+
+    &:hover span::after {
+        left: -40px;
+        border-top: #fff 2px solid;
+        border-right: #fff 2px solid;
+    }
+
+}

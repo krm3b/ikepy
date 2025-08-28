@@ -1,0 +1,19 @@
+@use 'partial/_mixin.scss';
+@use 'partial/_common.scss';
+@use 'partial/_header.scss';
+@use 'partial/_footer.scss';
+
+//個別ページ
+@use 'partial/_page-about.scss';
+@use 'partial/_page-plans.scss';
+@use 'partial/_page-works.scss';
+@use 'partial/_page-contact.scss';
+
+
+//メインページ
+@use 'partial/_mainvisual.scss';
+@use 'partial/_read-text.scss';
+@use 'partial/_about.scss';
+@use 'partial/_service.scss';
+@use 'partial/_plans.scss';
+@use 'partial/_works.scss';

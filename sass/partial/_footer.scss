@@ -1,0 +1,93 @@
+@use '_mixin' as m;
+
+.footer {
+    text-align: center;
+    
+    &__message {
+        background-color: m.$main-color;
+        color: #fff;
+        padding: 100px 2% 100px 2%;
+
+        h3 {
+            font-size: clamp(2.8rem, 5vw, 3rem);
+            @include m.sp {
+                font-size: clamp(1.8rem, 6vw, 2.8rem);
+            }
+        }
+        p {
+            font-size: 1.5rem;
+            margin-block: 30px;
+
+            @include m.sp {
+                font-size: clamp(1rem, 3vw, 1.3rem);
+                
+            }
+        }
+    }
+
+    .copy {
+        font-size: 0.8rem;
+        margin-block: 50px;
+
+        @include m.sp {
+            font-size: 0.7rem;
+        }
+    }
+
+    .back-to-top {
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        width: 70px;
+        height: 70px;
+        border: 3px m.$main-color solid;
+        background-color: #fff;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(0.8);
+        transition: all 0.3s ease;
+        z-index: 1000;
+
+        @include m.sp {
+            width: 40px;
+            height: 40px;
+        }
+
+        &.is-show {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -25%) rotate(-45deg);
+            right: 25%;
+            border-top: m.$main-color 3px solid;
+            border-right: m.$main-color 3px solid;
+            width: 15px;
+            height: 15px;
+            transition: all .3s ease;
+
+            @include m.sp {
+                right: 18%;
+                width: 10px;
+                height: 10px;
+            }
+        }
+
+        &:hover {
+            background-color: m.$main-color;
+
+            &::after {
+                border-top: #fff 3px solid;
+                border-right: #fff 3px solid;    
+            }
+        }
+        
+    }
+}

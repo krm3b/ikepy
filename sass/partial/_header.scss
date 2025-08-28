@@ -1,0 +1,228 @@
+@use '_mixin' as m;
+
+header {
+    height: m.$header-height;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-inline: 2%;
+    position: fixed;
+    width: 100%;
+    z-index: 100;
+    background: transparent; // ←背景透過にする
+
+    @include m.sp {
+        height: m.$sp-header-height;
+        padding-left: 1%;
+        padding-right: 0;
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0; // top, right, bottom, left = 0
+        background: rgba(255, 255, 255, 0.7);
+        box-shadow: 0 0 4px rgba(0, 0, 0, 0.25);
+        z-index: -1; // 中身より後ろに配置
+
+        @include m.sp {
+            display: none;
+        }
+    }
+
+    .ikepy-logo {
+        height: 100%;
+        a {
+            display: block;
+            height: 100%;
+            img {
+                height: 100%;
+                width: auto;
+                display: block;
+            }
+        }
+    }
+
+    .sp-header {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+
+        .sp-contact {
+            display: none;
+            @include m.sp {
+                display: inline-flex;
+            }
+        }
+        
+        .red-btn {
+            padding: 7px 12px;
+            .icon {
+                width: 25px;
+                height: 25px;
+            }
+        }
+    
+        .toggle-btn {
+            width: m.$sp-header-height;
+            height: m.$sp-header-height;
+            z-index: 100;
+            background-color: m.$main-color;
+            position: relative;
+            cursor: pointer;
+            display: none;
+    
+            @include m.sp {
+                display: block;
+            }
+    
+    
+            span {
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                height: 4px;
+                width: 60%;
+                background-color: #fff;
+                transition: .5s ease;
+    
+                @include m.sp {
+                    height: 2px;
+                }
+    
+                &:nth-child(1) {
+                    top: 26%;
+                }
+                &:nth-child(2) {
+                    top: 48%;
+                }
+                &:nth-child(3) {
+                    top: 70%;
+                }
+            }
+        }
+    
+    }    
+
+
+    nav {
+        height: 100%;
+        font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+
+        @include m.sp {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: m.reverse-sign(m.$sp-header-width);;
+            width: m.$sp-header-width;
+            font-size: 1.1rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: .3s ease;
+
+        }
+
+        .nav-list {
+            height: 100%;
+            display: flex;
+            gap: clamp(10px, 2vw, 25px);
+            align-items: center;
+
+            @include m.sp {
+                flex-direction: column;
+                justify-content: center;
+                gap: 40px;
+                height: 60vh;
+                background-color: m.$main-color;
+                padding: 20% 10%;
+            }
+
+            .page-jump {
+                position: relative;
+                display: inline-block;
+
+                @include m.sp {
+                    color: #fff;
+                }
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    bottom: -3px;
+                    left: 0;
+                    height: 2px;
+                    width: 0;
+                    background-color: m.$contact-color;
+                    opacity: 0;
+                    transition: all .3s ease;
+                }
+                
+                &:hover::after {
+                    opacity: 1;
+                    width: 100%;
+                }
+                
+            }
+
+            .sns-list {
+                height: 100%;
+                display: flex;
+                justify-content: center; // 中央揃え
+                gap: clamp(10px, 2vw, 25px);
+                align-items: center;
+
+                @include m.sp {
+                    gap: 40px;
+                }
+                .sns-icon {
+                    transition: all .3s ease;
+                    &:hover {
+                        opacity: 0.7;
+                    }
+                    img {
+                        width: clamp(30px, 5vw, 50px);
+                        height: clamp(30px, 5vw, 50px);
+                        @include m.sp {
+                            width: 70px;
+                            height: 70px;
+                        }
+                    }
+                }
+                
+            }
+
+            @include m.sp {
+                .pc-contact {
+                    display: none;
+                }
+            }
+        }
+
+    }
+
+    &.open {
+        .toggle-btn {
+            span {
+                &:nth-child(1) {
+                    top: 50%;
+                    transform: translate(-50%, -50%) rotate(-315deg);
+                }
+                &:nth-child(2) {
+                    opacity: 0;
+                }
+                &:nth-child(3) {
+                    top: 50%;
+                    transform: translate(-50%, -50%) rotate(315deg);
+                }
+            }
+        }
+        nav {
+            bottom: 0;
+            right: 0;
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+    }
+
+}

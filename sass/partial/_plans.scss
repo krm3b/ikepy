@@ -1,0 +1,161 @@
+@use '_mixin' as m;
+
+.plans {
+    padding-block: m.$section-padding;
+
+    @include m.sp {
+        padding-block: m.$section-padding;
+    }
+
+    &__flex {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: clamp(12px, 3vw, 60px);
+        padding-inline: clamp(2%, 3vw, 10%);
+        margin-bottom: 100px;
+
+        @include m.sp {
+            grid-template-columns: 1fr;
+            align-items: stretch;
+            gap: 50px;
+        }
+
+        &--item {
+            border: 1px m.$main-color solid;
+            background-color: #fff;
+            padding: 25px 10%;
+            display: grid;
+            grid-template-rows: auto 1fr;
+            gap: 50px;
+            position: relative;
+
+            @include m.sp {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: none;
+                align-items: center;
+                height: auto;
+                padding: 3%;
+                gap: 2%;
+            }
+
+            .plan-text {
+                position: relative;
+
+                @include m.sp {
+                    width: 100%;
+                }
+
+                .no1 {
+                    top: -42px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    width: 115px;
+
+                    @include m.sp {
+                        top: -50px;
+                    }
+                }
+    
+                .img-wrapper {
+                    position: relative;
+                    width: 50px; // 円の大きさに合わせる
+                    height: 50px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    margin: 0 auto;
+
+                    img {
+                        width: 25px;
+                        display: block;
+                        position: relative;
+                        z-index: 1;
+                    }
+                
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        inset: 0; // top, right, bottom, left を0にする
+                        background-color: m.$gray-color;
+                        border-radius: 50%;
+                        z-index: 0;
+                    }
+                } 
+
+                h3 {
+                    text-align: center;
+                    margin-block: 20px;
+                }
+
+            }
+
+            .plan-service {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                margin-left: 50px;
+
+                p {
+                    position: relative;
+                    &::before {
+                        content: "";
+                        position: absolute;
+                        top: 50%;
+                        left: -50px;
+                        transform: translateY(-50%);
+                        width: 30px;
+                        height: 30px;
+                        background-image: url(../img/icon_ShieldCheck.png);
+                    }
+                }
+            }
+
+        }
+    }
+
+    .speech-bubble {
+        white-space: nowrap;
+        text-align: center;
+        display: inline-block;
+        line-height: 120%;
+        margin-top: 30px;
+        margin-bottom: 10px;
+        font-size: 0.9rem;
+        position: relative;
+
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 30px;
+            height: 1px;
+            background-color: #5C4B3B;
+        }
+
+        &::before {
+            left: -40px;
+            transform: translateY(-50%) rotate(45deg);
+        }
+        &::after {
+            right: -40px;
+            transform: translateY(-50%) rotate(-45deg);
+        }
+
+    }
+}
+
+.triangle-wrapper {
+    background-color: #fff;
+
+    .triangle {
+        display:block;
+        width: 0;
+        height: 0;
+        margin: 0 auto;
+        line-height: 0;
+        border-left: 50vw solid transparent;
+        border-right: 50vw solid transparent;
+        border-top: 100px solid m.$base-color;
+    }
+}

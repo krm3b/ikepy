@@ -1,0 +1,67 @@
+@use '_mixin' as m;
+
+.page-works-wrapper {
+    max-width: 1400px;
+    width: 100%;
+    padding-inline: 2%;
+    margin: 0 auto;
+}
+
+// ****************
+// Works
+// ****************
+.page-works {
+    padding-top: calc(m.$header-height + m.$section-padding);
+    padding-bottom: m.$section-padding;
+
+    @include m.sp {
+        padding-top: calc(m.$header-height + m.$sp-section-padding);
+        padding-bottom: m.$sp-section-padding;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 50px;
+        margin-bottom: 50px;
+        
+
+        &--item {
+            display: block;
+            background-color: #fff;
+            box-shadow: -2px 4px 10px rgba(0, 0, 0, 0.25);
+            transition: all .3s ease;
+            &:hover {
+                opacity: 0.7;
+            }
+
+            img {
+                object-fit: cover;
+                @include m.sp {
+                    height: 25vh;
+                }
+            }
+
+            .title {
+                padding: 4%;
+                font-size: clamp(0.975rem, 1.5vw, 1.1rem);
+            }
+            .works-text {
+                display: flex;
+                padding-inline: 8%;
+                font-size: clamp(0.875rem, 1.5vw, 1rem);
+                .sub {
+                    width: 33%;
+                    margin-bottom: 5%;
+                }
+                .num {
+                    width: 67%;
+                    margin-bottom: 5%;
+                }
+            }
+        }
+    }
+
+
+
+}
